@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artizanët Shqiptarë - Albanian Authentic</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="language-currency">
+                    <div class="language-switcher">
+                        <button class="lang-btn active" data-lang="sq">SQ</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                    </div>
+                    <div class="currency-switcher">
+                        <button class="currency-btn active" data-currency="ALL">Lekë</button>
+                        <button class="currency-btn" data-currency="EUR">Euro</button>
+                    </div>
+                </div>
+                <div class="user-actions">
+                    <a href="login.html" class="login-link"><i class="fas fa-user"></i> <span
+                            data-i18n="login">Hyni</span></a>
+                    <a href="cart.html" class="cart-link">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="assets/images/logo.svg" alt="Albanian Authentic" class="logo-svg">
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" data-i18n="home">Kryefaqja</a></li>
+                    <li><a href="products.html" data-i18n="souvenirs">Produkte</a></li>
+                    <li><a href="artisans.html" class="active" data-i18n="artisans">Artizanët</a></li>
+                    <li><a href="about.html" data-i18n="about">Rreth Nesh</a></li>
+                    <li><a href="contact.html" data-i18n="contact">Kontakt</a></li>
+                </ul>
+                <div class="search-bar">
+                    <input type="text" id="searchArtisan" placeholder="Kërko artizanë...">
+                    <button onclick="filterArtisans()"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Artizanët Shqiptarë</h1>
+                <p>Njihuni me mjeshtrit që ruajnë traditën shqiptare</p>
+            </div>
+        </section>
+
+        <section class="artisans-section">
+            <div class="container">
+                <div class="artisans-grid" id="artisansGrid">
+                    <!-- Artizanët do të ngarkohen këtu -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Albanian Authentic</h4>
+                    <p>Duke promovuar trashëgiminë kulturore shqiptare</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Lidhje të Shpejta</h4>
+                    <ul>
+                        <li><a href="about.html">Rreth Nesh</a></li>
+                        <li><a href="contact.html">Kontakt</a></li>
+                        <li><a href="shipping.html">Informacion Dërgese</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kontakt</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +355 69 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@albanianauthentic.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Albanian Authentic. Të gjitha të drejtat e rezervuara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/language.js"></script>
+    <script src="assets/js/currency.js"></script>
+    <script>
+        // Artisans Database
+        const artisansData = [
+            {
+                id: 1,
+                name: "Fatmir Gjoka",
+                location: "Gjirokastër",
+                specialty: "Gdhendje në Dru",
+                shortStory: "Mjeshtër i gdhendjes në dru për më shumë se 30 vjet. Punimet e tij pasqyrojnë arkitekturën osmane të qytetit të gurit.",
+                fullStory: "Mjeshtër i gdhendjes në dru për më shumë se 30 vjet. Punimet e tij pasqyrojnë arkitekturën osmane të qytetit të gurit. Fatmiri ka trashëguar këtë zanat nga gjyshi i tij dhe vazhdon të punojë me teknikat tradicionale të shekullit XIX. Punimet e tij gjenden në koleksione private në të gjithë Evropën. Ai ka marrë pjesë në shumë ekspozita ndërkombëtare dhe ka fituar çmime për mjeshtërinë e tij.",
+                image: "https://placehold.co/400x300/b86f3c/white?text=Fatmir+Gjoka",
+                years: 30,
+                products: 45
+            },
+            {
+                id: 2,
+                name: "Elena Prifti",
+                location: "Krujë",
+                specialty: "Endje Qilimash",
+                shortStory: "Endëse e qilimave tradicionale, trashëgimtare e një familjeje artizanësh që nga shekulli XIX.",
+                fullStory: "Endëse e qilimave tradicionale, trashëgimtare e një familjeje artizanësh që nga shekulli XIX. Elenja përdor ngjyra natyrale dhe modele që datojnë që nga periudha mesjetare. Qilimat e saj janë të njohur për cilësinë dhe qëndrueshmërinë e tyre. Ajo ka trajnuar më shumë se 20 gra të reja në artin e endjes, duke siguruar që kjo traditë të vazhdojë për brezat e ardhshëm.",
+                image: "https://placehold.co/400x300/1e4a6b/white?text=Elena+Prifti",
+                years: 25,
+                products: 32
+            },
+            {
+                id: 3,
+                name: "Arben Hoxha",
+                location: "Berat",
+                specialty: "Filigran Argjendi",
+                shortStory: "Mjeshtër i filigranit, një teknikë e lashtë e punimit të argjendit.",
+                fullStory: "Mjeshtër i filigranit, një teknikë e lashtë e punimit të argjendit. Arbeni ka hapur punishten e tij në Berat dhe punon me ndihmën e djalit të tij, duke ruajtur këtë traditë të rrallë. Teknika e filigranit kërkon saktësi dhe durim të jashtëzakonshëm. Punimet e tij janë eksportuar në Itali, Francë dhe Zvicër.",
+                image: "https://placehold.co/400x300/2c3e2f/white?text=Arben+Hoxha",
+                years: 35,
+                products: 68
+            },
+            {
+                id: 4,
+                name: "Mimoza Leka",
+                location: "Korçë",
+                specialty: "Veshje Tradicionale",
+                shortStory: "Specialiste e qepjes së veshjeve tradicionale shqiptare.",
+                fullStory: "Specialiste e qepjes së veshjeve tradicionale shqiptare. Mimoza ka punuar për të ruajtur modelet autentike të kostumeve popullore nga rajoni i Korçës dhe Devollit. Ajo përdor materiale tradicionale dhe teknika të lashta të qepjes. Veshjet e saj janë përdorur në festivale folklorike dhe shfaqje kulturore në të gjithë Shqipërinë.",
+                image: "https://placehold.co/400x300/b86f3c/white?text=Mimoza+Leka",
+                years: 20,
+                products: 28
+            }
+        ];
+
+        let expandedState = {};
+
+        function loadArtisans() {
+            const container = document.getElementById('artisansGrid');
+
+            container.innerHTML = artisansData.map(artisan => {
+                const isExpanded = expandedState[artisan.id] || false;
+                const displayStory = isExpanded ? artisan.fullStory : artisan.shortStory;
+                const buttonText = isExpanded ? 'Shfaq më pak' : 'Lexo më shumë';
+                const buttonIcon = isExpanded ? 'fa-chevron-up' : 'fa-chevron-down';
+
+                return `
+                <div class="artisan-card" id="artisan-${artisan.id}">
+                    <div class="artisan-image">
+                        <img src="${artisan.image}" alt="${artisan.name}">
+                    </div>
+                    <div class="artisan-info">
+                        <h3>${artisan.name}</h3>
+                        <p class="artisan-location"><i class="fas fa-map-marker-alt"></i> ${artisan.location}</p>
+                        <p class="artisan-specialty"><i class="fas fa-palette"></i> ${artisan.specialty}</p>
+                        <div class="artisan-stats">
+                            <span><i class="fas fa-calendar-alt"></i> ${artisan.years} vite përvojë</span>
+                            <span><i class="fas fa-box"></i> ${artisan.products} produkte</span>
+                        </div>
+                        <p class="artisan-story" id="story-${artisan.id}">${displayStory}</p>
+                        <button class="btn-read-more" onclick="toggleStory(${artisan.id})">
+                            ${buttonText} <i class="fas ${buttonIcon}"></i>
+                        </button>
+                        <button class="btn btn-outline" onclick="viewArtisanProducts(${artisan.id})">
+                            <i class="fas fa-box"></i> Shiko produktet
+                        </button>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        function toggleStory(id) {
+            expandedState[id] = !expandedState[id];
+            loadArtisans();
+        }
+
+        function viewArtisanProducts(id) {
+            const artisan = artisansData.find(a => a.id === id);
+            showNotification(`Produktet e ${artisan.name} - Do të shfaqen së shpejti`, 'info');
+        }
+
+        function filterArtisans() {
+            const searchTerm = document.getElementById('searchArtisan').value.toLowerCase();
+            const container = document.getElementById('artisansGrid');
+
+            const filtered = artisansData.filter(artisan =>
+                artisan.name.toLowerCase().includes(searchTerm) ||
+                artisan.specialty.toLowerCase().includes(searchTerm) ||
+                artisan.location.toLowerCase().includes(searchTerm)
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="no-artisans"><i class="fas fa-users-slash"></i><p>Nuk u gjet asnjë artizan.</p></div>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(artisan => {
+                const isExpanded = expandedState[artisan.id] || false;
+                const displayStory = isExpanded ? artisan.fullStory : artisan.shortStory;
+                const buttonText = isExpanded ? 'Shfaq më pak' : 'Lexo më shumë';
+                const buttonIcon = isExpanded ? 'fa-chevron-up' : 'fa-chevron-down';
+
+                return `
+                <div class="artisan-card">
+                    <div class="artisan-image"><img src="${artisan.image}" alt="${artisan.name}"></div>
+                    <div class="artisan-info">
+                        <h3>${artisan.name}</h3>
+                        <p class="artisan-location"><i class="fas fa-map-marker-alt"></i> ${artisan.location}</p>
+                        <p class="artisan-specialty"><i class="fas fa-palette"></i> ${artisan.specialty}</p>
+                        <div class="artisan-stats">
+                            <span><i class="fas fa-calendar-alt"></i> ${artisan.years} vite përvojë</span>
+                            <span><i class="fas fa-box"></i> ${artisan.products} produkte</span>
+                        </div>
+                        <p class="artisan-story">${displayStory}</p>
+                        <button class="btn-read-more" onclick="toggleStory(${artisan.id})">${buttonText} <i class="fas ${buttonIcon}"></i></button>
+                        <button class="btn btn-outline" onclick="viewArtisanProducts(${artisan.id})"><i class="fas fa-box"></i> Shiko produktet</button>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `<div class="notification-content"><span>${message}</span></div>`;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.querySelectorAll('.cart-count').forEach(el => el.textContent = total);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            loadArtisans();
+            updateCartCount();
+
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            if (hamburger) {
+                hamburger.addEventListener('click', () => navMenu.classList.toggle('active'));
+            }
+        });
+    </script>
+
+    <style>
+        .artisans-section {
+            padding: 60px 0;
+        }
+
+        .artisans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 40px;
+        }
+
+        .artisan-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .artisan-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .artisan-image {
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .artisan-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .artisan-info {
+            padding: 24px;
+        }
+
+        .artisan-info h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: #2c3e2f;
+        }
+
+        .artisan-location,
+        .artisan-specialty {
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .artisan-location i,
+        .artisan-specialty i {
+            color: #b86f3c;
+            margin-right: 8px;
+        }
+
+        .artisan-stats {
+            display: flex;
+            gap: 20px;
+            margin: 15px 0;
+            padding: 10px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .artisan-stats span {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .artisan-stats i {
+            color: #b86f3c;
+            margin-right: 5px;
+        }
+
+        .artisan-story {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .btn-read-more {
+            background: none;
+            border: none;
+            color: #b86f3c;
+            cursor: pointer;
+            font-weight: 500;
+            margin-right: 15px;
+            margin-bottom: 15px;
+        }
+
+        .no-artisans {
+            text-align: center;
+            padding: 60px;
+            color: #999;
+        }
+
+        .no-artisans i {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .artisans-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+
+</html>

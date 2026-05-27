@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Albanian Authentic - Produkte Autentike Shqiptare</title>
+    <meta name="description"
+        content="Produkte artizanale shqiptare, suvenire autentike dhe artizanat tradicional nga Shqipëria">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="language-currency">
+                    <div class="language-switcher">
+                        <button class="lang-btn active" data-lang="sq">AL</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                    </div>
+                    <div class="currency-switcher">
+                        <button class="currency-btn active" data-currency="ALL">Lekë</button>
+                        <button class="currency-btn" data-currency="EUR">Euro</button>
+                    </div>
+                </div>
+                <div class="user-actions">
+                    <a href="login.html" class="login-link"><i class="fas fa-user"></i> <span
+                            data-i18n="login">Hyni</span></a>
+                    <a href="cart.html" class="cart-link">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="assets/images/logo.svg" alt="Albanian Authentic" class="logo-svg">
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active" data-i18n="home">Kryefaqja</a></li>
+                    <li><a href="products.html" data-i18n="souvenirs">Produkte</a></li>
+                    <li><a href="artisans.html" data-i18n="artisans">Artizanët</a></li>
+                    <li><a href="about.html" data-i18n="about">Rreth Nesh</a></li>
+                    <li><a href="contact.html" data-i18n="contact">Kontakt</a></li>
+                </ul>
+                <div class="search-bar">
+                    <input type="text" placeholder="Kërko produkte..." id="searchInput">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <!-- Hero Section - Image Slider -->
+    <section class="hero hero-slider">
+        <div class="slider-container">
+            <div class="slider">
+                <div class="slide active">
+                    <img src="assets/images/Qilima Shqiptare.jpg" alt="Qilim tradicional shqiptar">
+                    <div class="slide-caption">
+                        <h3>Qilima të Punuara me Dorë</h3>
+                        <p>Traditë shekullore nga mjeshtrit e Krujës</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="assets/images/Bizhuteri filigran.jpg" alt="Bizhuteri Filigran">
+                    <div class="slide-caption">
+                        <h3>Bizhuteri Filigran Argjendi</h3>
+                        <p>Mjeshtëri e rrallë nga Gjirokastra</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="assets/images/Gdhendje me dru.jpg" alt="Gdhendje në Dru">
+                    <div class="slide-caption">
+                        <h3>Gdhendje në Dru</h3>
+                        <p>Punime unike nga artizanët shqiptarë</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="assets/images/Veshje tradicionale.jpg" alt="Veshje Tradicionale">
+                    <div class="slide-caption">
+                        <h3>Veshje Tradicionale</h3>
+                        <p>Ruajmë trashëgiminë tonë kulturore</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="assets/images/artizanat.jpg" alt="Punime Artizanale">
+                    <div class="slide-caption">
+                        <h3>Artizanat Shqiptar</h3>
+                        <p>Autenticitet dhe cilësi</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Butonat e navigimit -->
+            <button class="slider-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="slider-btn next" onclick="changeSlide(1)">&#10095;</button>
+
+            <!-- Pikat treguese (dots) -->
+            <div class="slider-dots">
+                <span class="dot active" onclick="currentSlide(0)"></span>
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+                <span class="dot" onclick="currentSlide(4)"></span>
+            </div>
+        </div>
+
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title" data-i18n="hero_title">Zbuloni Shqipërinë Autentike</h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">Produkte Artizanale dhe Përvoja të Paharrueshme</p>
+            <a href="products.html" class="btn btn-primary btn-large" data-i18n="explore_collection">Eksploro
+                Koleksionin</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title" data-i18n="featured_categories">Kategoritë Kryesore</h2>
+            <div class="categories-grid">
+                <!-- Kategoria 1: Bizhuteri Filigran -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="assets/images/filigram.jpg" alt="Bizhuteri Filigran">
+                    </div>
+                    <h3>Bizhuteri Filigran</h3>
+                    <p>Stoli argjendi të punuara me teknikën e lashtë të filigranit nga mjeshtrit shqiptarë</p>
+                    <a href="products.html?category=jewelry" class="btn btn-outline">Shiko Produktet</a>
+                </div>
+
+                <!-- Kategoria 2: Qeramikë dhe Poteri -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="assets/images/qeramike.jpg" alt="Qeramikë dhe Poteri">
+                    </div>
+                    <h3>Qeramikë dhe Poteri</h3>
+                    <p>Pllaka, vazo dhe enë balte të punuara me dorë, trashëgimi e lashtë ilire</p>
+                    <a href="products.html?category=ceramics" class="btn btn-outline">Shiko Produktet</a>
+                </div>
+
+                <!-- Kategoria 3: Veshje Tradicionale -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="assets/images/veshje trad.jpg" alt="Veshje Tradicionale">
+                    </div>
+                    <h3>Veshje Tradicionale</h3>
+                    <p>Kostume popullore, qeleshe dhe jelekë të punuar me dorë nga mjeshtrit tanë</p>
+                    <a href="products.html?category=clothing" class="btn btn-outline">Shiko Produktet</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Collection Section -->
+    <section class="curator-selection">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Koleksioni Premium</h2>
+                <p class="section-subtitle">Produktet më ekskluzive të përzgjedhura posaçërisht për ju</p>
+            </div>
+            <div class="products-grid" id="premiumProducts">
+                <!-- Produktet Premium do të ngarkohen dinamikisht nga JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Artisan Stories Section -->
+    <section class="artisan-stories">
+        <div class="container">
+            <h2 class="section-title" data-i18n="artisan_stories">Historitë e Artizanëve</h2>
+            <div class="stories-grid" id="artisanStories">
+                <!-- Historitë do të ngarkohen dinamikisht -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick View Modal -->
+    <div id="quickViewModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="modal-close" onclick="closeQuickView()">&times;</span>
+            <div class="modal-body">
+                <div class="quick-view-image">
+                    <img id="quickViewImg" src="" alt="Product Image">
+                </div>
+                <div class="quick-view-info">
+                    <h3 id="quickViewTitle">Product Title</h3>
+                    <p id="quickViewPrice" class="quick-view-price"></p>
+                    <p id="quickViewDescription">Product description will appear here.</p>
+                    <button class="btn btn-primary" id="quickViewAddToCart">Shto në shportë</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Back to Top Button -->
+    <button id="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h3 data-i18n="newsletter_title">Abonohu në Newsletter</h3>
+                <p data-i18n="newsletter_desc">Merrni 10% zbritje në porosinë tuaj të parë dhe ekskluzivitetet e fundit
+                </p>
+                <form id="newsletterForm" class="newsletter-form">
+                    <input type="email" placeholder="Email-i juaj" required>
+                    <button type="submit" class="btn btn-primary">Abonohu</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Albanian Authentic</h4>
+                    <p data-i18n="footer_description">Duke promovuar trashëgiminë kulturore shqiptare përmes produkteve
+                        autentike dhe përvojave të paharrueshme turistike.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="quick_links">Lidhje të Shpejta</h4>
+                    <ul>
+                        <li><a href="about.html" data-i18n="about_us">Rreth Nesh</a></li>
+                        <li><a href="contact.html" data-i18n="contact_us">Kontakt</a></li>
+                        <li><a href="shipping.html" data-i18n="shipping_info">Informacion mbi Porosite</a></li>
+                        <li><a href="returns.html" data-i18n="returns_policy">Politika e Kthimit</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="contact_info">Kontakt</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +355 69 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@albanianauthentic.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Tiranë, Shqipëri</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="follow_us">Na Ndiqni</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Albanian Authentic. Të gjitha të drejtat e rezervuara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/currency.js"></script>
+    <script src="assets/js/language.js"></script>
+
+</body>
+
+</html>

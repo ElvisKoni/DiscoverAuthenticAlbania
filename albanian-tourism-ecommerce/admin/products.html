@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menaxhimi i Produkteve - Admin</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="admin-body">
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2>Albanian Authentic</h2>
+                <p>Admin Panel</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html"><i class="fas fa-dashboard"></i><span>Dashboard</span></a>
+                <a href="products.html" class="active"><i class="fas fa-box"></i><span>Produktet</span></a>
+                <a href="orders.html"><i class="fas fa-shopping-cart"></i><span>Porositë</span></a>
+                <a href="users.html"><i class="fas fa-users"></i><span>Përdoruesit</span></a>
+                <a href="artisans.html"><i class="fas fa-palette"></i><span>Artizanët</span></a>
+                <a href="stats.html"><i class="fas fa-chart-line"></i><span>Statistikat</span></a>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-header">
+                <div class="header-search"><i class="fas fa-search"></i><input type="text" placeholder="Kërko..."></div>
+                <div class="header-user"><span>Admin</span><img src="https://placehold.co/40x40/2c3e2f/white?text=AD"
+                        alt="Admin"></div>
+            </header>
+
+            <div class="admin-content">
+                <div class="page-header-bar">
+                    <h1 class="page-title">Produktet</h1>
+                    <button class="btn btn-primary" onclick="showAddProductModal()"><i class="fas fa-plus"></i> Shto
+                        Produkt</button>
+                </div>
+
+                <div class="data-table-card">
+                    <div class="card-header">
+                        <h3>Të gjitha Produktet</h3>
+                        <div class="table-filters">
+                            <select id="categoryFilter">
+                                <option value="all">Të gjitha kategoritë</option>
+                                <option value="souvenirs">Suvenire</option>
+                                <option value="decorations">Dekorime</option>
+                                <option value="clothing">Veshje</option>
+                                <option value="jewelry">Bizhuteri</option>
+                            </select>
+                        </div>
+                    </div>
+                    <table class="data-table" id="productsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Foto</th>
+                                <th>Emri</th>
+                                <th>Çmimi</th>
+                                <th>Stoku</th>
+                                <th>Kategoria</th>
+                                <th>Statusi</th>
+                                <th>Veprimet</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td><img src="https://placehold.co/50x50/b86f3c/white?text=Q"
+                                        style="width:40px;height:40px;border-radius:8px;"></td>
+                                <td>Qilim Tradicional Krujë</td>
+                                <td>€ 115</td>
+                                <td>12</td>
+                                <td>Suvenire</td>
+                                <td><span class="status-badge status-active">Aktiv</span></td>
+                                <td><button class="btn-icon" onclick="editProduct(1)"><i
+                                            class="fas fa-edit"></i></button><button class="btn-icon"
+                                        onclick="deleteProduct(1)"><i class="fas fa-trash"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><img src="https://placehold.co/50x50/1e4a6b/white?text=B"
+                                        style="width:40px;height:40px;border-radius:8px;"></td>
+                                <td>Bizhuteri Filigran</td>
+                                <td>€ 82</td>
+                                <td>8</td>
+                                <td>Bizhuteri</td>
+                                <td><span class="status-badge status-active">Aktiv</span></td>
+                                <td><button class="btn-icon" onclick="editProduct(2)"><i
+                                            class="fas fa-edit"></i></button><button class="btn-icon"
+                                        onclick="deleteProduct(2)"><i class="fas fa-trash"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Shto Produkt të Ri</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="productForm" class="product-form">
+                <div class="form-row">
+                    <div class="form-group"><label>Emri (Shqip)</label><input type="text" id="name_sq" required></div>
+                    <div class="form-group"><label>Emri (Anglisht)</label><input type="text" id="name_en" required>
+                    </div>
+                </div>
+                <div class="form-group"><label>Përshkrimi (Shqip)</label><textarea id="description_sq"
+                        rows="3"></textarea></div>
+                <div class="form-group"><label>Përshkrimi (Anglisht)</label><textarea id="description_en"
+                        rows="3"></textarea></div>
+                <div class="form-row">
+                    <div class="form-group"><label>Çmimi (Lekë)</label><input type="number" id="price_all" required>
+                    </div>
+                    <div class="form-group"><label>Çmimi (Euro)</label><input type="number" id="price_eur" required>
+                    </div>
+                    <div class="form-group"><label>Stoku</label><input type="number" id="stock" value="0"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Kategoria</label><select id="category_id">
+                            <option value="1">Suvenire</option>
+                            <option value="2">Dekorime</option>
+                            <option value="3">Veshje</option>
+                            <option value="4">Bizhuteri</option>
+                        </select></div>
+                    <div class="form-group"><label>Artizani</label><select id="artisan_id">
+                            <option value="1">Fatmir Gjoka</option>
+                            <option value="2">Elena Prifti</option>
+                        </select></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label><input type="checkbox" id="is_featured"> Produkt i Veçuar</label>
+                    </div>
+                    <div class="form-group"><label><input type="checkbox" id="is_premium"> Premium</label></div>
+                </div>
+                <div class="form-group"><label>Fotot (URL)</label><input type="text" id="images"
+                        placeholder="URL e fotos"></div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Anulo</button>
+                    <button type="submit" class="btn btn-primary">Ruaj Produktin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        .page-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin: 0 5px;
+            font-size: 16px;
+            color: #666;
+        }
+
+        .btn-icon:hover {
+            color: #b86f3c;
+        }
+
+        .status-active {
+            background: #d1fae5;
+            color: #10b981;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .close {
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .product-form {
+            padding: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <script>
+        function showAddProductModal() {
+            document.getElementById('productModal').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+        function editProduct(id) {
+            alert('Edit produktin me ID: ' + id);
+        }
+        function deleteProduct(id) {
+            if (confirm('A jeni i sigurt që dëshironi të fshini këtë produkt?')) {
+                alert('Produkti u fshi!');
+            }
+        }
+        document.getElementById('productForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Produkti u shtua me sukses!');
+            closeModal();
+        });
+    </script>
+</body>
+
+</html>

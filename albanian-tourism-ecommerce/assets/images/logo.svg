@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 120" width="500" height="120">
+  <defs>
+    <!-- Gradientet -->
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d4a056"/>
+      <stop offset="50%" style="stop-color:#c98a2e"/>
+      <stop offset="100%" style="stop-color:#b86f3c"/>
+    </linearGradient>
+    
+    <linearGradient id="redGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e84040"/>
+      <stop offset="100%" style="stop-color:#b02020"/>
+    </linearGradient>
+    
+    <linearGradient id="woolGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fafafa"/>
+      <stop offset="30%" style="stop-color:#f0f0f0"/>
+      <stop offset="70%" style="stop-color:#e8e8e8"/>
+      <stop offset="100%" style="stop-color:#d0d0d0"/>
+    </linearGradient>
+    
+    <linearGradient id="woolShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff"/>
+      <stop offset="100%" style="stop-color:#c0c0c0"/>
+    </linearGradient>
+    
+    <!-- Model druri për background -->
+    <pattern id="woodPattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="#2c1a0e"/>
+      <path d="M0,15 Q50,10 100,15" stroke="#3d2618" stroke-width="2" fill="none"/>
+      <path d="M0,35 Q50,30 100,35" stroke="#3d2618" stroke-width="2" fill="none"/>
+      <path d="M0,55 Q50,50 100,55" stroke="#3d2618" stroke-width="2" fill="none"/>
+      <path d="M0,75 Q50,70 100,75" stroke="#3d2618" stroke-width="2" fill="none"/>
+      <path d="M0,95 Q50,90 100,95" stroke="#3d2618" stroke-width="2" fill="none"/>
+    </pattern>
+  </defs>
+  
+  <!-- Rrethi i jashtëm (Kuq e Zi) -->
+  <circle cx="60" cy="60" r="52" fill="url(#redGradient)" stroke="#1a1a1a" stroke-width="3"/>
+  <circle cx="60" cy="60" r="47" fill="none" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <circle cx="60" cy="60" r="44" fill="none" stroke="#d4a056" stroke-width="0.5" stroke-dasharray="2,4"/>
+  
+  <!-- Qeleshja (Plisi) Shqiptar - Version i përmirësuar -->
+  <g transform="translate(60,60)">
+    
+    <!-- Hije në sfond -->
+    <ellipse cx="2" cy="7" rx="26" ry="10" fill="rgba(0,0,0,0.2)"/>
+    
+    <!-- Baza e qeleshes (gjysmërreth i poshtëm) -->
+    <ellipse cx="0" cy="6" rx="24" ry="8" fill="#2a2a2a"/>
+    <ellipse cx="0" cy="5" rx="23" ry="7" fill="#1a1a1a"/>
+    
+    <!-- Trupi i qeleshes (gjysmërreth i sipërm) -->
+    <path d="M-23,5 Q-23,-28 -2,-32 Q0,-33 2,-32 Q23,-28 23,5 Z" fill="url(#woolGradient)"/>
+    
+    <!-- Hijezimi i qeleshes -->
+    <path d="M-23,5 Q-23,-28 -2,-32 Q0,-33 2,-32 Q23,-28 23,5 Z" fill="url(#woolShadow)" opacity="0.5"/>
+    
+    <!-- Linjat horizontale të thurjes -->
+    <path d="M-22,0 Q0,-5 22,0" stroke="#d5d5d5" stroke-width="1.5" fill="none"/>
+    <path d="M-21,-4 Q0,-9 21,-4" stroke="#d5d5d5" stroke-width="1.5" fill="none"/>
+    <path d="M-20,-8 Q0,-13 20,-8" stroke="#d5d5d5" stroke-width="1.5" fill="none"/>
+    <path d="M-18,-12 Q0,-17 18,-12" stroke="#d5d5d5" stroke-width="1.5" fill="none"/>
+    <path d="M-16,-16 Q0,-21 16,-16" stroke="#d5d5d5" stroke-width="1.5" fill="none"/>
+    <path d="M-13,-20 Q0,-25 13,-20" stroke="#d5d5d5" stroke-width="1.5" fill="none"/>
+    <path d="M-9,-24 Q0,-29 9,-24" stroke="#d5d5d5" stroke-width="1.5" fill="none"/>
+    <path d="M-5,-28 Q0,-32 5,-28" stroke="#d5d5d5" stroke-width="1.5" fill="none"/>
+    
+    <!-- Detajet e thurjes (zigzag) -->
+    <path d="M-20,-2 L-18,-4 L-16,-2 L-14,-4 L-12,-2 L-10,-4 L-8,-2 L-6,-4 L-4,-2 L-2,-4 L0,-2 L2,-4 L4,-2 L6,-4 L8,-2 L10,-4 L12,-2 L14,-4 L16,-2 L18,-4 L20,-2" stroke="#c8c8c8" stroke-width="1" fill="none"/>
+    
+    <path d="M-18,-6 L-16,-8 L-14,-6 L-12,-8 L-10,-6 L-8,-8 L-6,-6 L-4,-8 L-2,-6 L0,-8 L2,-6 L4,-8 L6,-6 L8,-8 L10,-6 L12,-8 L14,-6 L16,-8 L18,-6" stroke="#c8c8c8" stroke-width="1" fill="none"/>
+    
+    <path d="M-15,-10 L-13,-12 L-11,-10 L-9,-12 L-7,-10 L-5,-12 L-3,-10 L-1,-12 L1,-10 L3,-12 L5,-10 L7,-12 L9,-10 L11,-12 L13,-10" stroke="#c8c8c8" stroke-width="1" fill="none"/>
+    
+    <path d="M-12,-14 L-10,-16 L-8,-14 L-6,-16 L-4,-14 L-2,-16 L0,-14 L2,-16 L4,-14 L6,-16 L8,-14 L10,-16 L12,-14" stroke="#c8c8c8" stroke-width="1" fill="none"/>
+    
+    <path d="M-8,-18 L-6,-20 L-4,-18 L-2,-20 L0,-18 L2,-20 L4,-18 L6,-20 L8,-18" stroke="#c8c8c8" stroke-width="1" fill="none"/>
+    
+    <path d="M-5,-22 L-3,-24 L-1,-22 L1,-24 L3,-22 L5,-24" stroke="#c8c8c8" stroke-width="1" fill="none"/>
+    
+    <!-- Vijat vertikale të thurjes -->
+    <path d="M-18,0 Q-19,-8 -17,-16" stroke="#e0e0e0" stroke-width="0.8" fill="none"/>
+    <path d="M-12,0 Q-13,-10 -11,-20" stroke="#e0e0e0" stroke-width="0.8" fill="none"/>
+    <path d="M-6,0 Q-7,-12 -5,-24" stroke="#e0e0e0" stroke-width="0.8" fill="none"/>
+    <path d="M0,0 Q0,-14 0,-30" stroke="#e0e0e0" stroke-width="0.8" fill="none"/>
+    <path d="M6,0 Q7,-12 5,-24" stroke="#e0e0e0" stroke-width="0.8" fill="none"/>
+    <path d="M12,0 Q13,-10 11,-20" stroke="#e0e0e0" stroke-width="0.8" fill="none"/>
+    <path d="M18,0 Q19,-8 17,-16" stroke="#e0e0e0" stroke-width="0.8" fill="none"/>
+    
+    <!-- Maja e qeleshes (topi tradicional) -->
+    <circle cx="0" cy="-32" r="5" fill="url(#goldGradient)"/>
+    <circle cx="0" cy="-32" r="3" fill="#d4a056"/>
+    <circle cx="-1" cy="-33" r="1.5" fill="#f0d080" opacity="0.7"/>
+    
+    <!-- Gajtan rreth qeleshes -->
+    <path d="M-23,5 Q-25,8 -22,11" stroke="#1a1a1a" stroke-width="3" fill="none"/>
+    <path d="M23,5 Q25,8 22,11" stroke="#1a1a1a" stroke-width="3" fill="none"/>
+    
+    <!-- Modeli tradicional në qeleshe (gdhendje) -->
+    <path d="M-8,-14 L-5,-17 L-2,-14 L1,-17 L4,-14 L7,-17" stroke="#d4a056" stroke-width="1.2" fill="none" opacity="0.8"/>
+    <path d="M-6,-16 L-3,-19 L0,-16 L3,-19 L6,-16" stroke="#d4a056" stroke-width="1" fill="none" opacity="0.6"/>
+    
+    <!-- Ylli në qendër të qeleshes -->
+    <polygon points="0,-6 1.5,-3 5,-3 2.5,0 3.5,4 0,2 -3.5,4 -2.5,0 -5,-3 -1.5,-3" fill="url(#goldGradient)"/>
+    <polygon points="0,-5 1,-3 3.5,-3 1.5,0 2,3 0,1.5 -2,3 -1.5,0 -3.5,-3 -1,-3" fill="#f0d080" opacity="0.6"/>
+    
+    <!-- Shkëlqimi në qeleshe -->
+    <ellipse cx="-8" cy="-20" rx="6" ry="12" fill="white" opacity="0.08" transform="rotate(-15,-8,-20)"/>
+  </g>
+  
+  <!-- Doreza artizanale (punim dore) - poshtë plisit -->
+  <g transform="translate(60,98)">
+    <path d="M-18,0 Q-12,-8 0,-5 Q12,-8 18,0" stroke="url(#goldGradient)" stroke-width="2" fill="none"/>
+    <circle cx="-12" cy="-3" r="1.5" fill="#d4a056"/>
+    <circle cx="-6" cy="-4.5" r="1.5" fill="#d4a056"/>
+    <circle cx="0" cy="-5" r="1.5" fill="#d4a056"/>
+    <circle cx="6" cy="-4.5" r="1.5" fill="#d4a056"/>
+    <circle cx="12" cy="-3" r="1.5" fill="#d4a056"/>
+  </g>
+  
+  <!-- Teksti kryesor -->
+  <text x="135" y="42" font-family="'Cormorant Garamond', Georgia, serif" font-size="28" font-weight="700" fill="#2c3e2f" letter-spacing="2">Albanian</text>
+  
+  <!-- Nënteksti -->
+  <text x="135" y="65" font-family="'Inter', Arial, sans-serif" font-size="14" font-weight="600" fill="#b86f3c" letter-spacing="4">AUTHENTIC</text>
+  
+  <!-- Dekorimi nën tekst -->
+  <line x1="135" y1="75" x2="285" y2="75" stroke="#d4a056" stroke-width="1.5"/>
+  <circle cx="310" cy="75" r="2.5" fill="#d4a056"/>
+  
+  <!-- Slogani -->
+  <text x="135" y="92" font-family="'Inter', Arial, sans-serif" font-size="10" font-weight="400" fill="#6b6a66" letter-spacing="1">HANDMADE • TRADITION • ALBANIA</text>
+  
+  <!-- Motivi tradicional (gdhendje druri) në fund -->
+  <g transform="translate(135,102)">
+    <path d="M0,0 Q10,-5 20,0 Q30,5 40,0 Q50,-5 60,0" stroke="#d4a056" stroke-width="1" fill="none"/>
+    <path d="M0,3 Q10,-2 20,3 Q30,8 40,3 Q50,-2 60,3" stroke="#b86f3c" stroke-width="1" fill="none"/>
+    <path d="M0,6 Q10,1 20,6 Q30,11 40,6 Q50,1 60,6" stroke="#d4a056" stroke-width="0.8" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyrje - Albanian Authentic</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="language-currency">
+                    <div class="language-switcher">
+                        <button class="lang-btn active" data-lang="sq">SQ</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                    </div>
+                    <div class="currency-switcher">
+                        <button class="currency-btn active" data-currency="ALL">Lekë</button>
+                        <button class="currency-btn" data-currency="EUR">Euro</button>
+                    </div>
+                </div>
+                <div class="user-actions">
+                    <a href="login.html" class="login-link"><i class="fas fa-user"></i> <span>Hyni</span></a>
+                    <a href="cart.html" class="cart-link">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="assets/images/logo.svg" alt="Albanian Authentic" class="logo-svg">
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Kryefaqja</a></li>
+                    <li><a href="products.html">Produkte</a></li>
+                    <li><a href="artisans.html">Artizanët</a></li>
+                    <li><a href="about.html">Rreth Nesh</a></li>
+                    <li><a href="contact.html">Kontakt</a></li>
+                </ul>
+                <div class="search-bar">
+                    <input type="text" placeholder="Kërko produkte...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="auth-section">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="auth-card">
+                        <div class="auth-header">
+                            <h2>Hyrje në Llogari</h2>
+                            <p>Hyni për të menaxhuar porositë dhe shportën tuaj</p>
+                        </div>
+
+                        <div class="auth-tabs">
+                            <button class="tab-btn active" data-tab="login">Hyrje</button>
+                            <button class="tab-btn" data-tab="register">Regjistrohu</button>
+                        </div>
+
+                        <!-- LOGIN FORM -->
+                        <form id="loginForm" class="auth-form active">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="loginEmail" placeholder="Email-i juaj" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Fjalëkalimi</label>
+                                <input type="password" id="loginPassword" placeholder="Fjalëkalimi" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Hyni</button>
+                        </form>
+
+                        <!-- REGISTER FORM -->
+                        <form id="registerForm" class="auth-form">
+                            <div class="form-group">
+                                <label>Emri i plotë *</label>
+                                <input type="text" id="regName" placeholder="Emri Mbiemri" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email *</label>
+                                <input type="email" id="regEmail" placeholder="Email-i juaj" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Numri i telefonit</label>
+                                <input type="tel" id="regPhone" placeholder="+355 xx xxx xxxx">
+                            </div>
+                            <div class="form-group">
+                                <label>Fjalëkalimi *</label>
+                                <input type="password" id="regPassword" placeholder="Fjalëkalimi" required>
+                                <small class="password-hint">Minimumi 8 karaktere, 1 shkronjë të madhe, 1 të vogël dhe 1
+                                    karakter special</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Konfirmo fjalëkalimin *</label>
+                                <input type="password" id="regConfirmPassword" placeholder="Konfirmo fjalëkalimin"
+                                    required>
+                                <small id="confirmHint" class="password-hint"></small>
+                            </div>
+                            <div class="form-options">
+                                <label class="checkbox">
+                                    <input type="checkbox" id="termsCheckbox"> Prano <a href="terms.html">kushtet e
+                                        përdorimit</a>
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Regjistrohu</button>
+                        </form>
+
+                        <div class="auth-footer" id="authFooter">
+                            <p>Nuk keni llogari? <a href="#" id="showRegisterBtn">Regjistrohu tani</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Albanian Authentic</h4>
+                    <p>Duke promovuar trashëgiminë kulturore shqiptare</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Lidhje të Shpejta</h4>
+                    <ul>
+                        <li><a href="about.html">Rreth Nesh</a></li>
+                        <li><a href="contact.html">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kontakt</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +355 69 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@albanianauthentic.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Albanian Authentic. Të gjitha të drejtat e rezervuara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showMessage(message, type) {
+            let old = document.querySelector('.msg-popup');
+            if (old) old.remove();
+
+            let msg = document.createElement('div');
+            msg.className = 'msg-popup msg-' + type;
+            msg.innerHTML = '<i class="fas ' + (type === 'success' ? 'fa-check-circle' : 'fa-times-circle') + '"></i> ' + message;
+            document.body.appendChild(msg);
+
+            setTimeout(() => {
+                msg.style.opacity = '0';
+                setTimeout(() => msg.remove(), 300);
+            }, 3000);
+        }
+
+        function isValidPassword(pass) {
+            if (pass.length < 8) return false;
+            if (!/[A-Z]/.test(pass)) return false;
+            if (!/[a-z]/.test(pass)) return false;
+            if (!/[!@#$%^&*]/.test(pass)) return false;
+            return true;
+        }
+
+        // Konfirmimi i fjalëkalimit në kohë reale
+        let pass1 = document.getElementById('regPassword');
+        let pass2 = document.getElementById('regConfirmPassword');
+        let hint = document.getElementById('confirmHint');
+
+        function checkMatch() {
+            if (pass2.value.length === 0) {
+                hint.innerHTML = '';
+                pass2.style.borderColor = '#e0e0e0';
+            } else if (pass1.value === pass2.value) {
+                hint.innerHTML = '✓ Fjalëkalimet përputhen!';
+                hint.style.color = '#10b981';
+                pass2.style.borderColor = '#10b981';
+            } else {
+                hint.innerHTML = '✗ Fjalëkalimet nuk përputhen!';
+                hint.style.color = '#ef4444';
+                pass2.style.borderColor = '#ef4444';
+            }
+        }
+
+        if (pass1 && pass2) {
+            pass1.addEventListener('input', checkMatch);
+            pass2.addEventListener('input', checkMatch);
+        }
+
+        // REGJISTRIMI
+        document.getElementById('registerForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            let name = document.getElementById('regName').value.trim();
+            let email = document.getElementById('regEmail').value.trim();
+            let phone = document.getElementById('regPhone').value.trim();
+            let password = document.getElementById('regPassword').value;
+            let confirm = document.getElementById('regConfirmPassword').value;
+            let terms = document.getElementById('termsCheckbox').checked;
+
+            if (!name || !email || !password) {
+                showMessage('Ju lutem plotësoni të gjitha fushat e detyrueshme!', 'error');
+                return;
+            }
+
+            if (password !== confirm) {
+                showMessage('Fjalëkalimet nuk përputhen!', 'error');
+                return;
+            }
+
+            if (!isValidPassword(password)) {
+                showMessage('Fjalëkalimi duhet të ketë: 8+ karaktere, 1 shkronjë të madhe, 1 të vogël, 1 karakter special', 'error');
+                return;
+            }
+
+            if (!terms) {
+                showMessage('Ju lutem pranoni kushtet e përdorimit!', 'error');
+                return;
+            }
+
+            try {
+                let response = await fetch('backend/api/auth.php?action=register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, phone, password })
+                });
+
+                let result = await response.json();
+
+                if (result.success) {
+                    showMessage(result.message, 'success');
+                    localStorage.setItem('loggedInUser', JSON.stringify(result.user));
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                showMessage('Gabim në server! Kontrollo që Apache dhe MySQL janë startuar.', 'error');
+            }
+        });
+
+        // LOGIN
+        document.getElementById('loginForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            let email = document.getElementById('loginEmail').value.trim();
+            let password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                showMessage('Ju lutem plotësoni email dhe fjalëkalimin!', 'error');
+                return;
+            }
+
+            try {
+                let response = await fetch('backend/api/auth.php?action=login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                let result = await response.json();
+
+                if (result.success) {
+                    showMessage(result.message, 'success');
+                    localStorage.setItem('loggedInUser', JSON.stringify(result.user));
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                showMessage('Gabim në server! Kontrollo që Apache dhe MySQL janë startuar.', 'error');
+            }
+        });
+
+        // Tab switching
+        let tabs = document.querySelectorAll('.tab-btn');
+        let loginForm = document.getElementById('loginForm');
+        let registerForm = document.getElementById('registerForm');
+        let footerDiv = document.getElementById('authFooter');
+
+        tabs.forEach(btn => {
+            btn.addEventListener('click', function () {
+                let tab = this.dataset.tab;
+                tabs.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                if (tab === 'login') {
+                    loginForm.classList.add('active');
+                    registerForm.classList.remove('active');
+                    footerDiv.innerHTML = '<p>Nuk keni llogari? <a href="#" id="showRegisterBtn">Regjistrohu tani</a></p>';
+                    let regBtn = document.getElementById('showRegisterBtn');
+                    if (regBtn) regBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        document.querySelector('.tab-btn[data-tab="register"]').click();
+                    });
+                } else {
+                    loginForm.classList.remove('active');
+                    registerForm.classList.add('active');
+                    footerDiv.innerHTML = '<p>Keni llogari? <a href="#" id="showLoginBtn">Hyni tani</a></p>';
+                    let loginBtn = document.getElementById('showLoginBtn');
+                    if (loginBtn) loginBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        document.querySelector('.tab-btn[data-tab="login"]').click();
+                    });
+                }
+            });
+        });
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            let total = cart.reduce((s, i) => s + (i.quantity || 1), 0);
+            document.querySelectorAll('.cart-count').forEach(el => el.textContent = total);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            updateCartCount();
+            let hamburger = document.querySelector('.hamburger');
+            let navMenu = document.querySelector('.nav-menu');
+            if (hamburger && navMenu) {
+                hamburger.addEventListener('click', () => navMenu.classList.toggle('active'));
+            }
+        });
+    </script>
+
+    <style>
+        .auth-section {
+            padding: 60px 0;
+            min-height: calc(100vh - 400px);
+        }
+
+        .auth-container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-header h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: #2c3e2f;
+        }
+
+        .auth-header p {
+            color: #666;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 10px;
+            color: #666;
+        }
+
+        .tab-btn.active {
+            background: #b86f3c;
+            color: white;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #b86f3c;
+        }
+
+        .password-hint {
+            display: block;
+            font-size: 11px;
+            margin-top: 5px;
+            color: #999;
+        }
+
+        .form-options {
+            margin-bottom: 25px;
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .checkbox a {
+            color: #b86f3c;
+            text-decoration: none;
+        }
+
+        .btn-block {
+            width: 100%;
+            text-align: center;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .auth-footer a {
+            color: #b86f3c;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .msg-popup {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 14px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            z-index: 10000;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .msg-success {
+            border-left: 4px solid #10b981;
+            color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .msg-error {
+            border-left: 4px solid #ef4444;
+            color: #ef4444;
+            background: #fef2f2;
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 24px;
+            }
+
+            .msg-popup {
+                bottom: 20px;
+                right: 20px;
+                left: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</body>
+
+</html>

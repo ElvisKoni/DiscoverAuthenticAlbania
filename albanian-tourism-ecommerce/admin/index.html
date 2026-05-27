@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Albanian Authentic</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="admin-body">
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2>Albanian Authentic</h2>
+                <p>Admin Panel</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="active"><i class="fas fa-dashboard"></i><span>Dashboard</span></a>
+                <a href="products.html"><i class="fas fa-box"></i><span>Produktet</span></a>
+                <a href="orders.html"><i class="fas fa-shopping-cart"></i><span>Porositë</span></a>
+                <a href="users.html"><i class="fas fa-users"></i><span>Përdoruesit</span></a>
+                <a href="artisans.html"><i class="fas fa-palette"></i><span>Artizanët</span></a>
+                <a href="stats.html"><i class="fas fa-chart-line"></i><span>Statistikat</span></a>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-header">
+                <div class="header-search"><i class="fas fa-search"></i><input type="text" placeholder="Kërko..."></div>
+                <div class="header-user"><span>Admin</span><img src="https://placehold.co/40x40/2c3e2f/white?text=AD"
+                        alt="Admin"></div>
+            </header>
+
+            <div class="admin-content">
+                <h1 class="page-title">Dashboard</h1>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Shitje</h3>
+                            <p class="stat-value">€ 45,280</p><span class="stat-change positive">+12.5%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-shopping-bag"></i></div>
+                        <div class="stat-info">
+                            <h3>Porositë</h3>
+                            <p class="stat-value">156</p><span class="stat-change">Këtë muaj</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3>Klientët</h3>
+                            <p class="stat-value">89</p><span class="stat-change">+12</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-box"></i></div>
+                        <div class="stat-info">
+                            <h3>Produktet</h3>
+                            <p class="stat-value">24</p><span class="stat-change">Aktive</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <h3>Shitjet Mujore</h3><canvas id="salesChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Top 5 Produktet</h3><canvas id="topProductsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="data-table-card">
+                    <div class="card-header">
+                        <h3>Porositë e Fundit</h3><a href="orders.html" class="btn-link">Shiko të gjitha</a>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nr. Porosie</th>
+                                <th>Klienti</th>
+                                <th>Totali</th>
+                                <th>Statusi</th>
+                                <th>Data</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#ORD-001</td>
+                                <td>Besart Rama</td>
+                                <td>€ 125</td>
+                                <td><span class="status-badge status-delivered">Dorëzuar</span></td>
+                                <td>15/12/2024</td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-002</td>
+                                <td>Arta Hoxha</td>
+                                <td>€ 89</td>
+                                <td><span class="status-badge status-shipped">Dërguar</span></td>
+                                <td>14/12/2024</td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-003</td>
+                                <td>Genti Leka</td>
+                                <td>€ 210</td>
+                                <td><span class="status-badge status-processing">Në përpunim</span></td>
+                                <td>14/12/2024</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Sales Chart
+        const ctx1 = document.getElementById('salesChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Maj', 'Qer', 'Kor', 'Gus', 'Sht', 'Tet', 'Nën', 'Dhj'],
+                datasets: [{
+                    label: 'Shitjet (€)',
+                    data: [12500, 15000, 18500, 22000, 28000, 32000, 35000, 38000, 42000, 45000, 48000, 52000],
+                    borderColor: '#b86f3c',
+                    backgroundColor: 'rgba(184, 111, 60, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+
+        // Top Products Chart
+        const ctx2 = document.getElementById('topProductsChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: ['Qilim Krujë', 'Bizhuteri Filigran', 'Gdhendje Druri', 'Fustan Tradicional', 'Kuti Druri'],
+                datasets: [{
+                    label: 'Njësi të shitura',
+                    data: [45, 38, 32, 28, 25],
+                    backgroundColor: '#1e4a6b',
+                    borderRadius: 8
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+    </script>
+</body>
+
+</html>

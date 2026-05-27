@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shporta - Albanian Authentic</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="language-currency">
+                    <div class="language-switcher">
+                        <button class="lang-btn active" data-lang="sq">SQ</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                    </div>
+                    <div class="currency-switcher">
+                        <button class="currency-btn active" data-currency="ALL">Lekë</button>
+                        <button class="currency-btn" data-currency="EUR">Euro</button>
+                    </div>
+                </div>
+                <div class="user-actions">
+                    <a href="login.html" class="login-link"><i class="fas fa-user"></i> <span>Hyni</span></a>
+                    <a href="cart.html" class="cart-link">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="assets/images/logo.svg" alt="Albanian Authentic" class="logo-svg">
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Kryefaqja</a></li>
+                    <li><a href="products.html">Produkte</a></li>
+                    <li><a href="artisans.html">Artizanët</a></li>
+                    <li><a href="about.html">Rreth Nesh</a></li>
+                    <li><a href="contact.html">Kontakt</a></li>
+                </ul>
+                <div class="search-bar">
+                    <input type="text" placeholder="Kërko produkte...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Shporta e Blerjeve</h1>
+                <p>Rishikoni produktet para se të vazhdoni me porosinë</p>
+            </div>
+        </section>
+
+        <section class="cart-section">
+            <div class="container">
+                <div class="cart-container">
+                    <div class="cart-items" id="cartItems">
+                        <div class="empty-cart" style="text-align: center; padding: 60px;">
+                            <i class="fas fa-shopping-bag" style="font-size: 48px; color: #ccc;"></i>
+                            <p>Shporta juaj është bosh</p>
+                            <a href="products.html" class="btn btn-primary">Filloni Blerjen</a>
+                        </div>
+                    </div>
+                    <div class="cart-summary">
+                        <h3>Përmbledhje</h3>
+                        <div class="summary-row">
+                            <span>Nëntotali:</span>
+                            <span id="subtotal">0 L</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Transporti:</span>
+                            <span id="shipping">Falas</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Totali:</span>
+                            <span id="cartTotal">0 L</span>
+                        </div>
+                        <a href="checkout.html" class="btn btn-primary btn-block">Vazhdo Porosinë</a>
+                        <a href="products.html" class="btn btn-outline btn-block">Vazhdo Blerjen</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Albanian Authentic</h4>
+                    <p>Duke promovuar trashëgiminë kulturore shqiptare</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Lidhje të Shpejta</h4>
+                    <ul>
+                        <li><a href="about.html">Rreth Nesh</a></li>
+                        <li><a href="contact.html">Kontakt</a></li>
+                        <li><a href="shipping.html">Informacion Dërgese</a></li>
+                        <li><a href="returns.html">Politika e Kthimit</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kontakt</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +355 69 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@albanianauthentic.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Albanian Authentic. Të gjitha të drejtat e rezervuara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // SHPORTA - CART PAGE
+        // ============================================
+
+        let currentCurrency = localStorage.getItem('preferredCurrency') || 'ALL';
+        const EUR_RATE = 0.0092;
+
+        function formatPrice(priceALL) {
+            if (currentCurrency === 'EUR') {
+                return '€ ' + (priceALL * EUR_RATE).toFixed(2);
+            }
+            return 'L ' + priceALL.toFixed(2);
+        }
+
+        function loadCart() {
+            // Lexo produktet nga localStorage
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+            console.log('Produktet në shportë:', cart); // Debug
+
+            const container = document.getElementById('cartItems');
+
+            if (!cart || cart.length === 0) {
+                container.innerHTML = `
+                <div class="empty-cart" style="text-align: center; padding: 60px;">
+                    <i class="fas fa-shopping-bag" style="font-size: 48px; color: #ccc; margin-bottom: 20px;"></i>
+                    <p style="margin-bottom: 20px;">Shporta juaj është bosh</p>
+                    <a href="products.html" class="btn btn-primary">Filloni Blerjen</a>
+                </div>
+            `;
+                document.getElementById('subtotal').textContent = formatPrice(0);
+                document.getElementById('cartTotal').textContent = formatPrice(0);
+                updateCartCount();
+                return;
+            }
+
+            let subtotal = 0;
+            container.innerHTML = cart.map(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                return `
+                <div class="cart-item" data-id="${item.id}">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <div class="cart-item-price">${formatPrice(item.price)}</div>
+                    </div>
+                    <div class="cart-item-quantity">
+                        <button onclick="updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                    </div>
+                    <div class="cart-item-total">${formatPrice(itemTotal)}</div>
+                    <button class="cart-item-remove" onclick="removeFromCart(${item.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `;
+            }).join('');
+
+            document.getElementById('subtotal').textContent = formatPrice(subtotal);
+            document.getElementById('cartTotal').textContent = formatPrice(subtotal);
+            updateCartCount();
+        }
+
+        function updateQuantity(id, newQuantity) {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const itemIndex = cart.findIndex(item => item.id === id);
+
+            if (itemIndex !== -1) {
+                if (newQuantity <= 0) {
+                    cart.splice(itemIndex, 1);
+                    showNotification('Produkti u hoq nga shporta!', 'success');
+                } else {
+                    cart[itemIndex].quantity = newQuantity;
+                }
+                localStorage.setItem('cart', JSON.stringify(cart));
+                loadCart(); // Rifresko shportën
+            }
+        }
+
+        function removeFromCart(id) {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            cart = cart.filter(item => item.id !== id);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCart();
+            showNotification('Produkti u hoq nga shporta!', 'success');
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.querySelectorAll('.cart-count').forEach(el => {
+                el.textContent = total;
+            });
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `<div class="notification-content"><span>${message}</span></div>`;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 2500);
+        }
+
+        // Inicializo monedhën
+        function initCurrency() {
+            const currencyBtns = document.querySelectorAll('.currency-btn');
+
+            currencyBtns.forEach(btn => {
+                if (btn.dataset.currency === currentCurrency) {
+                    btn.classList.add('active');
+                }
+
+                btn.addEventListener('click', function () {
+                    currentCurrency = this.dataset.currency;
+                    localStorage.setItem('preferredCurrency', currentCurrency);
+
+                    currencyBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    loadCart(); // Rifresko çmimet
+                });
+            });
+        }
+
+        // Inicializo gjuhën (për butonat)
+        function initLanguage() {
+            const langBtns = document.querySelectorAll('.lang-btn');
+
+            langBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const newLang = this.dataset.lang;
+                    localStorage.setItem('preferredLanguage', newLang);
+
+                    langBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        }
+
+        // Hamburger menu
+        function initHamburger() {
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            if (hamburger && navMenu) {
+                hamburger.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                });
+            }
+        }
+
+        // Ngarko të gjitha kur faqa ngarkohet
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('Faqja e shportës u ngarkua');
+            loadCart();
+            initCurrency();
+            initLanguage();
+            initHamburger();
+        });
+    </script>
+
+    <style>
+        /* Cart Page Styles */
+        .cart-section {
+            padding: 60px 0;
+        }
+
+        .cart-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+        }
+
+        .cart-items {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-info {
+            flex: 2;
+        }
+
+        .cart-item-info h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: #b86f3c;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-item-quantity button {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cart-item-quantity button:hover {
+            background: #b86f3c;
+            color: white;
+            border-color: #b86f3c;
+        }
+
+        .cart-item-total {
+            font-weight: 700;
+            min-width: 100px;
+            text-align: right;
+            color: #2c3e2f;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #ff4444;
+            cursor: pointer;
+            font-size: 18px;
+            margin-left: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .cart-item-remove:hover {
+            color: #cc0000;
+            transform: scale(1.1);
+        }
+
+        .cart-summary {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            height: fit-content;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .cart-summary h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 15px;
+        }
+
+        .summary-row.total {
+            font-weight: 700;
+            font-size: 18px;
+            border-top: 1px solid #eee;
+            margin-top: 10px;
+            padding-top: 15px;
+            color: #b86f3c;
+        }
+
+        .btn-block {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-cart i {
+            font-size: 64px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .empty-cart p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+            }
+
+            .cart-item-quantity {
+                justify-content: center;
+            }
+
+            .cart-item-total {
+                text-align: center;
+            }
+
+            .cart-item-remove {
+                margin-left: 0;
+            }
+        }
+    </style>
+</body>
+
+</html>
